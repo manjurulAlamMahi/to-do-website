@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b18" />
+  <title>Daily Orbit | Personal To-Do</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- Dashboard Header -->
+      <header class="sidebar-header card">
+        <h1>Daily Orbit</h1>
+        <p class="sidebar-desc">Recurring tasks, automatic resets, and offline history.</p>
+        <div class="sidebar-actions">
+          <button class="sidebar-btn" id="exportHistoryBtn" type="button">📥 Export</button>
+          <button class="sidebar-btn danger" id="clearHistoryBtn" type="button">🗑️ Clear</button>
+        </div>
+      </header>
+
+      <!-- Search & Filters -->
+      <section class="sidebar-section card">
+        <h2 class="sidebar-title">Search & Filter</h2>
+        <label class="search-label" for="searchInput">Find tasks</label>
+        <input id="searchInput" type="search" class="search-input" placeholder="Type to search..." />
+        <div class="filter-group">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="completed">Done</button>
+          <button class="filter-btn" type="button" data-filter="pending">TODO</button>
+        </div>
+      </section>
+
+      <!-- Add Task -->
+      <section class="sidebar-section card">
+        <h2 class="sidebar-title">Add Task</h2>
+        <form id="taskForm" class="add-task-form" autocomplete="off">
+          <input id="taskInput" type="text" class="task-input" maxlength="80" placeholder="New task..." required />
+          <button class="sidebar-btn primary" id="submitTaskBtn" type="submit">Add</button>
+          <button class="sidebar-btn" id="cancelEditBtn" type="button" hidden>Cancel</button>
+        </form>
+      </section>
+
+      <!-- Yesterday Summary -->
+      <section class="sidebar-section card">
+        <h2 class="sidebar-title">Yesterday</h2>
+        <div id="yesterdaySummary" class="summary-compact"></div>
+      </section>
+
+      <!-- History -->
+      <section class="sidebar-section card history-sidebar">
+        <h2 class="sidebar-title">History</h2>
+        <div id="historyList" class="history-compact"></div>
+      </section>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Stats Row -->
+      <section class="stats-row" aria-label="Dashboard statistics">
+        <div class="stat-box">
+          <span class="stat-icon">📋</span>
+          <div class="stat-info">
+            <span class="stat-value" id="totalTasksStat">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+        </div>
+        <div class="stat-box success">
+          <span class="stat-icon">✅</span>
+          <div class="stat-info">
+            <span class="stat-value" id="completedStat">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+        <div class="stat-box warning">
+          <span class="stat-icon">📌</span>
+          <div class="stat-info">
+            <span class="stat-value" id="remainingStat">0</span>
+            <span class="stat-label">Remaining</span>
+          </div>
+        </div>
+        <div class="stat-box accent">
+          <span class="stat-icon">📊</span>
+          <div class="stat-info">
+            <span class="stat-value" id="completionRateStat">0%</span>
+            <span class="stat-label">Progress</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-icon">📅</span>
+          <div class="stat-info">
+            <span class="stat-value" id="daysTrackedStat">0</span>
+            <span class="stat-label">Tracked</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist Section -->
+      <section class="checklist-section card">
+        <div class="checklist-header sticky">
+          <div class="checklist-title">
+            <h2 id="todayTitle">Today</h2>
+            <span class="completion-counter" id="todayProgressChip">0 / 0</span>
+          </div>
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0%</span>
+          </div>
+        </div>
+
+        <div id="taskList" class="task-list" aria-live="polite"></div>
+        <div id="emptyChecklist" class="empty-checklist hidden">
+          <div class="empty-icon">✨</div>
+          <h3>No tasks for today</h3>
+          <p>Add a task from the sidebar to get started.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
